@@ -1,0 +1,29 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# ENV
+.env
+.env.*
+!.env.local.example
+
+# Dapp (Next.js)
+dapp/node_modules
+dapp/.next
+dapp/out
+dapp/dist
+dapp/build
+dapp/*.log
+
+
+# Foundry
+sc/out
+sc/cache
+sc/broadcast
+
+# Misc
+*.swp
+.cursor
+.antigravity
