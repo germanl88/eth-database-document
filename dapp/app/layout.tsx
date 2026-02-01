@@ -10,8 +10,8 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' });
 
 export const metadata: Metadata = {
-  title: 'Document Registry | Secure Blockchain Verification',
-  description: 'Sign and verify documents on the Ethereum blockchain.',
+  title: process.env.NEXT_PUBLIC_APP_NAME || 'Document Registry',
+  description: process.env.NEXT_PUBLIC_APP_DESCRIPTION || 'Secure Blockchain Verification',
 };
 
 export default function RootLayout({

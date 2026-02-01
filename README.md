@@ -1,6 +1,6 @@
 # Document Registry DApp
 
-A decentralized application (DApp) for signing, verifying, and storing document hashes on the Ethereum blockchain. This project ensures document integrity and authenticity without storing the actual files on-chain.
+A decentralized application (DApp) for signing, verifying, and storing document hashes on the Ethereum blockchain. This project ensures document integrity and authenticity without storing the actual files on-chain, featuring a premium, dashboard-style user interface with dual-theme support.
 
 ## 🌟 Features
 
@@ -8,7 +8,9 @@ A decentralized application (DApp) for signing, verifying, and storing document 
 -   **On-Chain Verification**: Store document hashes and signatures on the blockchain.
 -   **Client-Side Hashing**: Files are hashed in the browser for privacy; only the hash is sent to the network.
 -   **Verification**: Upload a document to verify who signed it and when.
--   **Modern UI**: Built with Next.js 14, TypeScript, and Tailwind CSS.
+-   **Premium Dashboard UI**: A structured, frame-based layout optimized for productivity and ease of navigation.
+-   **Theme Support**: Seamless interface adaptation for both Corporate (Light) and Premium (Dark) environments.
+-   **Modern Tech Stack**: Built with Next.js 14 App Router, TypeScript, and Tailwind CSS.
 -   **Local Development**: Fully integrated with Foundry/Anvil for local blockchain testing.
 
 ## 🏗 Architecture
@@ -58,10 +60,10 @@ After deployment, copy the **Contract Address** from the output.
 ### 3. Configure the Frontend
 
 Update the frontend with the deployed contract address.
-Open `dapp/src/lib/config.ts` (or `dapp/lib/config.ts` depending on your structure) and update:
+Open `dapp/lib/config.ts` and update the address:
 
 ```typescript
-export const DOCUMENT_REGISTRY_ADDRESS = "0xYourDeployedContractAddress";
+export const DOCUMENT_REGISTRY_ADDRESS = "0xYourDeployedContractAddress"; // Replace with your actual address
 ```
 
 ### 4. Run the DApp
@@ -78,25 +80,25 @@ The application will be available at [http://localhost:3000](http://localhost:30
 
 ## 📖 Usage Guide
 
-1.  **Select Wallet**: Use the dropdown in the top right to select one of the test wallets.
-2.  **Sign a Document**:
-    *   Upload a file in the "Sign" tab.
-    *   Click "Sign Document".
-    *   Confirm the transaction.
-3.  **Verify a Document**:
-    *   Switch to the "Verify" tab.
-    *   Upload the same file.
-    *   Click "Verify" to see the signer's address and timestamp.
-4.  **View History**: The "Documents" tab lists all documents registered on the contract.
+1.  **Dashboard Navigation**: Use the sidebar to navigate between different functional frames.
+2.  **Select Wallet**: Use the wallet connector in the top right to verify your connection.
+3.  **Sign a Document**:
+    *   Navigate to the "Sign" frame.
+    *   Upload a file and confirm the transaction to simple-sign and register the hash.
+4.  **Verify a Document**:
+    *   Navigate to the "Verify" frame.
+    *   Upload the file to check its registration status and signer details.
+5.  **View History**: The "Documents" frame lists all documents registered on the contract.
 
 ## 🛠 Project Structure
 
 ```
 .
 ├── dapp/               # Next.js Frontend
-│   ├── src/            # Source code
-│   ├── components/     # React Components
-│   └── lib/            # Utilities & Config
+│   ├── app/            # Next.js 14 App Router pages
+│   ├── components/     # React UI Components
+│   ├── lib/            # Utilities & Config (config.ts location)
+│   └── public/         # Static assets
 ├── sc/                 # Foundry Smart Contracts
 │   ├── src/            # Contracts
 │   ├── script/         # Deployment scripts

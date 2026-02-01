@@ -73,6 +73,12 @@ export function DocumentVerifier() {
           <FileUpload
             key={uploadKey} // Force reset when key changes
             onHashCalculated={handleFileUpload}
+            onFileRemoved={() => {
+              setFileHash('');
+              setError(null);
+              setVerified(null);
+              setDocumentInfo(null);
+            }}
             isDisabled={loading || searching}
           />
         </div>

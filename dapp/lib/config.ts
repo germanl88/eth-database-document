@@ -52,8 +52,12 @@ export const ANVIL_WALLETS = [
   }
 ];
 
-export const RPC_URL = "http://127.0.0.1:8545";
-export const DOCUMENT_REGISTRY_ADDRESS = process.env.NEXT_PUBLIC_DOCUMENT_REGISTRY_ADDRESS || "0x5fbdb2315678afecb367f032d93f642f64180aa3";
+export const RPC_URL = process.env.NEXT_PUBLIC_RPC_URL || "http://127.0.0.1:8545";
+
+if (!process.env.NEXT_PUBLIC_CONTRACT_ADDRESS) {
+  console.warn("NEXT_PUBLIC_CONTRACT_ADDRESS is not defined in environment variables. Application may not function correctly.");
+}
+export const DOCUMENT_REGISTRY_ADDRESS = process.env.NEXT_PUBLIC_CONTRACT_ADDRESS || "0x5fbdb2315678afecb367f032d93f642f64180aa3";
 
 // ABI del contrato DocumentRegistry
 export const DOCUMENT_REGISTRY_ABI = [

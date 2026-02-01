@@ -7,10 +7,11 @@ import { cn } from '@/lib/utils';
 
 interface FileUploadProps {
   onHashCalculated: (file: File, hash: string) => void;
+  onFileRemoved?: () => void;
   isDisabled?: boolean;
 }
 
-export function FileUpload({ onHashCalculated, isDisabled = false }: FileUploadProps) {
+export function FileUpload({ onHashCalculated, onFileRemoved, isDisabled = false }: FileUploadProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [calculatingHash, setCalculatingHash] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -83,7 +84,10 @@ export function FileUpload({ onHashCalculated, isDisabled = false }: FileUploadP
               <p className="text-xs text-muted-foreground">{(selectedFile.size / 1024).toFixed(2)} KB</p>
             </div>
             <button
-              onClick={() => setSelectedFile(null)}
+              onClick={() => {
+                setSelectedFile(null);
+                if (onFileRemoved) onFileRemoved();
+              }}
               className="p-2 hover:bg-destructive/10 hover:text-destructive rounded-full transition-colors"
             >
               <XCircle className="w-5 h-5" />
